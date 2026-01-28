@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Section -->
+        <div id="loginSection" class="login-section">
+            <h1>📝 To-Do List</h1>
+            <p>No password. Just vibes. Enter your name</p>
+            <input type="text" id="usernameInput" placeholder="Enter your name" maxlength="20">
+            <br>
+            <button class="login-btn" onclick="login()">Login</button>
+        </div>
+
+        <!-- Main App Section -->
+        <div id="appSection" class="app-section">
+            <div class="header">
+                <h2>My To-Do List</h2>
+                <div class="user-info" id="userInfo"></div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Add a new task..." maxlength="100">
+                <button class="add-btn" onclick="addTask()">Add Task</button>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all" onclick="filterTasks('all')">All</button>
+                <button class="filter-btn" data-filter="pending" onclick="filterTasks('pending')">Pending</button>
+                <button class="filter-btn" data-filter="completed" onclick="filterTasks('completed')">Completed</button>
+            </div>
+
+            <ul id="taskList" class="task-list"></ul>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number" id="totalTasks">0</div>
+                    <div>Total</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="pendingTasks">0</div>
+                    <div>Pending</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="completedTasks">0</div>
+                    <div>Completed</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
